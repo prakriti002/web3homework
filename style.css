@@ -148,3 +148,13 @@ body.light-mode #theme-toggle {
   background-color: #333333;
   color: #ffffff;
 }
+
+/* --- Week 12 Spacing --- */
+#hobby-list,
+#gallery-container {
+  margin-bottom: 15px;
+}
+
+#gallery-image {
+  margin-bottom: 10px;
+}

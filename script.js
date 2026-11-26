@@ -38,3 +38,46 @@ if (themeToggleBtn) {
         }
     });
 }
+
+// --- Week 12: Arrays and Loops ---
+
+// Step 1: Render Hobby List dynamically using Array and for-loop (Required)
+const hobbies = ['Photography', 'Music', 'Traveling', 'Web Development'];
+const listContainer = document.getElementById('hobby-list');
+
+if (listContainer) {
+    const ul = document.createElement('ul');
+
+    for (let i = 0; i < hobbies.length; i++) {
+        const li = document.createElement('li');
+        li.textContent = hobbies[i];
+        ul.appendChild(li);
+    }
+
+    listContainer.appendChild(ul);
+}
+
+// Step 2: Hobby Gallery (Extension Challenge)
+const galleryImages = [
+    'https://picsum.photos/400/300?random=1',
+    'https://picsum.photos/400/300?random=2',
+    'https://picsum.photos/400/300?random=3'
+];
+
+let currentIndex = 0;
+
+const galleryImage = document.getElementById('gallery-image');
+const nextBtn = document.getElementById('next-btn');
+
+if (nextBtn && galleryImage) {
+    nextBtn.addEventListener('click', () => {
+        currentIndex++;
+
+        // Reset back to index 0 when reaching the end of the array to prevent undefined error
+        if (currentIndex >= galleryImages.length) {
+            currentIndex = 0;
+        }
+
+        galleryImage.src = galleryImages[currentIndex];
+    });
+}
