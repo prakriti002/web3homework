@@ -39,10 +39,15 @@ if (themeToggleBtn) {
     });
 }
 
-// --- Week 12: Arrays and Loops ---
+// --- Week 12 & 13: Arrays, Loops & Synchronized Gallery ---
 
 // Step 1: Render Hobby List dynamically using Array and for-loop (Required)
-const hobbies = ['Photography', 'Music', 'Traveling', 'Web Development'];
+const hobbies = [
+    "Music: Listening to music to relax and unwind",
+    "Travelling: Exploring new places and cultures",
+    "Sketching: Drawing creative ideas and scenes",
+    "Photography: Capturing moments and scenery"
+];
 const listContainer = document.getElementById('hobby-list');
 
 if (listContainer) {
@@ -57,27 +62,36 @@ if (listContainer) {
     listContainer.appendChild(ul);
 }
 
-// Step 2: Hobby Gallery (Extension Challenge)
+// Step 2 & Week 13: Two-Array Parallel Sync for Gallery Image and Description
 const galleryImages = [
     'https://picsum.photos/400/300?random=1',
     'https://picsum.photos/400/300?random=2',
-    'https://picsum.photos/400/300?random=3'
+    'https://picsum.photos/400/300?random=3',
+    'https://picsum.photos/400/300?random=4'
 ];
 
 let currentIndex = 0;
 
 const galleryImage = document.getElementById('gallery-image');
+const galleryDesc = document.getElementById('gallery-desc');
 const nextBtn = document.getElementById('next-btn');
 
-if (nextBtn && galleryImage) {
+// Initialize description with index 0
+if (galleryDesc) {
+    galleryDesc.textContent = hobbies[currentIndex];
+}
+
+if (nextBtn && galleryImage && galleryDesc) {
     nextBtn.addEventListener('click', () => {
         currentIndex++;
 
-        // Reset back to index 0 when reaching the end of the array to prevent undefined error
+        // Reset back to index 0 when reaching the end of the array
         if (currentIndex >= galleryImages.length) {
             currentIndex = 0;
         }
 
+        // Keep image source and hobby description synchronized
         galleryImage.src = galleryImages[currentIndex];
+        galleryDesc.textContent = hobbies[currentIndex];
     });
 }
